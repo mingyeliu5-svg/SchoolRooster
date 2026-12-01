@@ -1,0 +1,292 @@
+
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vakkenbeheer van SchoolRooster">
+  <title>Vakkenbeheer | SchoolRooster</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+
+  <script src="/js/app.js" defer></script>
+  <script src="/js/meldingen.js?v=5" defer></script>
+  <script src="/js/vakken-beheer.js?v=2" defer></script>
+</head>
+<body>
+
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <a class="brand" href="/">
+        <span class="brand-mark">SR</span>
+        <span>SchoolRooster</span>
+      </a>
+
+      <p class="nav-caption">WERKRUIMTE</p>
+
+      <nav class="navigation" aria-label="Hoofdnavigatie">
+        <a class="nav-link" href="/">
+          <span class="nav-icon">▦</span>
+          <span class="nav-link-label">Dashboard</span>
+        </a>
+
+        <a class="nav-link" href="/classes.html">
+          <span class="nav-icon">▤</span>
+          <span class="nav-link-label">Klassen</span>
+        </a>
+
+        <a class="nav-link" href="/students.html">
+          <span class="nav-icon">♙</span>
+          <span class="nav-link-label">Leerlingen</span>
+        </a>
+
+        <a class="nav-link" href="/teachers.html">
+          <span class="nav-icon">♧</span>
+          <span class="nav-link-label">Docenten</span>
+        </a>
+
+        <a class="nav-link active" href="/beheer.html">
+          <span class="nav-icon">⚙</span>
+          <span class="nav-link-label">Beheer</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        Schoolomgeving<br>
+        <strong>Ontwikkelomgeving</strong>
+      </div>
+    </aside>
+
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">CENTRAAL BEHEER</p>
+          <h1>Vakkenbeheer</h1>
+        </div>
+
+        <button id="themeToggle" class="theme-toggle" type="button">
+          ◐ Thema
+        </button>
+      </header>
+
+      <p class="rooster-back">
+        <a href="/beheer.html">← Terug naar centraal beheer</a>
+      </p>
+
+
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">VAKKEN EN KOPPELINGEN</p>
+          <h2>Beheer de schoolvakken</h2>
+          <p>
+            Voeg vakken toe en bepaal welke docenten en leerlingen
+            aan ieder vak gekoppeld zijn.
+          </p>
+        </div>
+
+        <span class="welcome-icon">▤</span>
+      </section>
+
+
+      <!-- VAKKEN TOEVOEGEN EN BEHEREN -->
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">VAKKENOVERZICHT</p>
+            <h2>Vakken beheren</h2>
+          </div>
+        </div>
+
+        <form id="vakForm" class="vak-form">
+          <div class="rooster-form-group">
+            <label for="vaknaam">Naam van het vak *</label>
+            <input
+              type="text"
+              id="vaknaam"
+              name="vaknaam"
+              placeholder="Bijvoorbeeld: Aardrijkskunde"
+              maxlength="100"
+              required
+            >
+          </div>
+
+          <div class="vak-form-actions">
+            <button type="button" id="vakAnnuleren"
+              class="rooster-reset" hidden>
+              Annuleren
+            </button>
+
+            <button type="submit" id="vakOpslaan"
+              class="rooster-submit">
+              Vak toevoegen
+            </button>
+          </div>
+        </form>
+
+        <div class="vakken-tabel-scroll">
+          <table class="vakken-beheer-tabel">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Vaknaam</th>
+                <th>Acties</th>
+              </tr>
+            </thead>
+            <tbody id="vakkenTbody">
+              <tr>
+                <td colspan="3">Vakken worden geladen...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p id="vakkenAantal" class="lessen-aantal"></p>
+      </section>
+
+
+      <!-- VAK SELECTEREN -->
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">VAKKOPPELINGEN</p>
+            <h2>Docenten en leerlingen koppelen</h2>
+            <p class="lessen-aantal">
+              Selecteer een vak om de bijbehorende docenten en leerlingen
+              te beheren.
+            </p>
+          </div>
+        </div>
+
+        <div class="rooster-form-group vak-select-group">
+          <label for="beheerVakSelect">Geselecteerd vak</label>
+          <select id="beheerVakSelect">
+            <option value="">Vakken laden...</option>
+          </select>
+        </div>
+
+
+        <!-- DOCENTEN KOPPELEN -->
+
+        <div class="vak-koppeling-sectie">
+          <div>
+            <p class="eyebrow">DOCENTEN</p>
+            <h3>Docenten aan vak koppelen</h3>
+            <p class="vak-uitleg">
+              Een docent kan aan meerdere vakken gekoppeld worden.
+            </p>
+          </div>
+
+          <form id="docentVakForm" class="vak-koppel-form">
+            <div class="rooster-form-group">
+              <label for="docentKies">Docent</label>
+              <select id="docentKies" required disabled>
+                <option value="">Selecteer een vak</option>
+              </select>
+            </div>
+
+            <button type="submit" id="docentKoppelen"
+              class="rooster-submit" disabled>
+              Docent koppelen
+            </button>
+          </form>
+
+          <h4>Gekoppelde docenten</h4>
+
+          <div class="vakken-tabel-scroll">
+            <table class="vakken-beheer-tabel">
+              <thead>
+                <tr>
+                  <th>Docent</th>
+                  <th>Docent-ID</th>
+                  <th>Actie</th>
+                </tr>
+              </thead>
+              <tbody id="docentVakkenTbody">
+                <tr>
+                  <td colspan="3">Selecteer een vak.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+
+        <div class="vak-sectie-scheiding"></div>
+
+
+        <!-- LEERLINGEN KOPPELEN -->
+
+        <div class="vak-koppeling-sectie">
+          <div>
+            <p class="eyebrow">LEERLINGEN</p>
+            <h3>Leerlingen aan vak koppelen</h3>
+            <p class="vak-uitleg">
+              Selecteer eventueel eerst een klas om leerlingen
+              gemakkelijker te vinden.
+            </p>
+          </div>
+
+          <form id="leerlingVakForm" class="vak-koppel-form">
+
+            <div class="rooster-form-group">
+              <label for="leerlingKlasFilter">Klas</label>
+              <select id="leerlingKlasFilter" disabled>
+                <option value="">Alle klassen</option>
+              </select>
+            </div>
+
+            <div class="rooster-form-group">
+              <label for="leerlingKies">Leerlingen</label>
+              <select
+                id="leerlingKies"
+                multiple
+                size="8"
+              >
+              </select>
+            </div>
+
+            <button type="submit" id="leerlingKoppelen"
+              class="rooster-submit" disabled>
+              Geselecteerde leerlingen koppelen
+            </button>
+
+          </form>
+
+          <h4>Gekoppelde leerlingen</h4>
+
+          <div class="vakken-tabel-scroll">
+            <table class="vakken-beheer-tabel">
+              <thead>
+                <tr>
+                  <th>Leerling</th>
+                  <th>Leerling-ID</th>
+                  <th>Klas</th>
+                  <th>Actie</th>
+                </tr>
+              </thead>
+              <tbody id="leerlingVakkenTbody">
+                <tr>
+                  <td colspan="4">Selecteer een vak.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+
+
+      <footer class="page-footer">
+        SchoolRooster · Ontwikkelversie
+      </footer>
+
+    </main>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SchoolRooster schooladministratie en lesroosters">
+  <title>SchoolRooster | Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/">
+        <span class="brand-mark">SR</span>
+        <span>SchoolRooster</span>
+      </a>
+
+      <p class="nav-caption">WERKRUIMTE</p>
+
+      <nav class="navigation" aria-label="Hoofdnavigatie">
+        <a class="nav-link active" href="/"><span>▦</span> Dashboard</a>
+        <a class="nav-link" href="/classes.html"><span>▤</span> Klassen</a>
+        <a class="nav-link" href="/students.html"><span>♙</span> Leerlingen</a>
+        <a class="nav-link" href="/teachers.html"><span>♧</span> Docenten</a>
+        <a class="nav-link" href="/beheer.html"><span>⚙</span> Beheer</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        Schoolomgeving<br>
+        <strong>Ontwikkelomgeving</strong>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">SCHOOLADMINISTRATIE</p>
+          <h1>Dashboard</h1>
+        </div>
+
+        <button id="themeToggle" class="theme-toggle" type="button"
+          aria-label="Wissel kleurthema">◐ Thema</button>
+      </header>
+
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">WELKOM BIJ SCHOOLROOSTER</p>
+          <h2>Alles voor jouw school op één plek.</h2>
+          <p>Bekijk hier de actuele gegevens van jouw school.</p>
+        </div>
+        <span class="welcome-icon">▦</span>
+      </section>
+
+      <section class="stat-grid" aria-label="Schoolstatistieken">
+
+        <article class="stat-card">
+          <span>Leerlingen</span>
+          <strong id="statLeerlingen">...</strong>
+          <small>Geregistreerde leerlingen</small>
+        </article>
+
+        <article class="stat-card">
+          <span>Docenten</span>
+          <strong id="statDocenten">...</strong>
+          <small>Geregistreerde docenten</small>
+        </article>
+
+        <article class="stat-card">
+          <span>Klassen</span>
+          <strong id="statKlassen">...</strong>
+          <small>Ingerichte klassen</small>
+        </article>
+
+        <article class="stat-card">
+          <span>Vakken</span>
+          <strong id="statVakken">...</strong>
+          <small>Geregistreerde vakken</small>
+        </article>
+
+        <article class="stat-card">
+          <span>Toetsen</span>
+          <strong id="statToetsen">...</strong>
+          <small>Geregistreerde toetsen</small>
+        </article>
+
+      </section>
+
+
+<section class="panel">
+  <div class="panel-heading">
+    <div>
+      <p class="eyebrow">WEEKPLANNING</p>
+      <h2>Weekrooster</h2>
+    </div>
+
+    <div class="rooster-controls">
+      <label for="klasSelect">Klas:</label>
+      <select id="klasSelect">
+        <option value="">Klassen laden...</option>
+      </select>
+    </div>
+  </div>
+
+  <p id="roosterStatus" class="rooster-status" aria-live="polite">
+    Het rooster wordt geladen...
+  </p>
+
+  <div class="rooster-scroll">
+    <table class="rooster-table">
+      <thead>
+        <tr>
+          <th>Lesuur</th>
+          <th>Maandag</th>
+          <th>Dinsdag</th>
+          <th>Woensdag</th>
+          <th>Donderdag</th>
+          <th>Vrijdag</th>
+        </tr>
+      </thead>
+      <tbody id="roosterTbody">
+        <tr>
+          <td colspan="6">Rooster wordt geladen...</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+      <footer class="page-footer">
+        SchoolRooster · Ontwikkelversie
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

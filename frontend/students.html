@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Leerlingenbeheer van SchoolRooster">
+  <title>Leerlingenbeheer | SchoolRooster</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+
+  <script src="/js/app.js" defer></script>
+  <script src="/js/meldingen.js?v=5" defer></script>
+  <script src="/js/students.js?v=3" defer></script>
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <!-- ZIJBALK -->
+    <aside class="sidebar">
+      <a class="brand" href="/">
+        <span class="brand-mark">SR</span>
+        <span>SchoolRooster</span>
+      </a>
+
+      <p class="nav-caption">WERKRUIMTE</p>
+
+      <nav class="navigation" aria-label="Hoofdnavigatie">
+        <a class="nav-link" href="/">
+          <span>▦</span> Dashboard
+        </a>
+
+        <a class="nav-link" href="/classes.html">
+          <span>▤</span> Klassen
+        </a>
+
+        <a class="nav-link active" href="/students.html">
+          <span>♙</span> Leerlingen
+        </a>
+
+        <a class="nav-link" href="/teachers.html">
+          <span>♧</span> Docenten
+        </a>
+
+        <a class="nav-link" href="/beheer.html">
+          <span>⚙</span> Beheer
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        Schoolomgeving<br>
+        <strong>Ontwikkelomgeving</strong>
+      </div>
+    </aside>
+
+
+    <!-- HOOFDINHOUD -->
+    <main class="main-content leerlingen-pagina">
+
+      <!-- BOVENBALK -->
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">CENTRAAL BEHEER</p>
+          <h1>Leerlingenbeheer</h1>
+        </div>
+
+        <button
+          id="themeToggle"
+          class="theme-toggle"
+          type="button"
+          aria-label="Wissel kleurthema"
+        >
+          ◐ Thema
+        </button>
+      </header>
+
+
+      <!-- TERUGLINK -->
+      <p class="rooster-back">
+        <a href="/beheer.html">← Terug naar centraal beheer</a>
+      </p>
+
+
+      <!-- WELKOMSTSECTIE -->
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">LEERLINGENADMINISTRATIE</p>
+          <h2>Beheer je leerlingen</h2>
+          <p>
+            Voeg leerlingen toe, wijzig gegevens en beheer hun
+            klassen en vakken.
+          </p>
+        </div>
+
+        <span class="welcome-icon">♙</span>
+      </section>
+
+
+      <!-- LEERLING TOEVOEGEN / WIJZIGEN -->
+      <section class="panel">
+
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">LEERLINGGEGEVENS</p>
+            <h2 id="leerlingFormTitel">Nieuwe leerling toevoegen</h2>
+          </div>
+        </div>
+
+        <form id="leerlingForm" class="leerling-form">
+
+          <div class="leerling-form-grid">
+
+            <div class="leerling-form-group">
+              <label for="voornaam">Voornaam *</label>
+              <input
+                id="voornaam"
+                name="voornaam"
+                type="text"
+                maxlength="100"
+                placeholder="Bijvoorbeeld Emma"
+                required
+              >
+            </div>
+
+            <div class="leerling-form-group">
+              <label for="achternaam">Achternaam *</label>
+              <input
+                id="achternaam"
+                name="achternaam"
+                type="text"
+                maxlength="100"
+                placeholder="Bijvoorbeeld de Vries"
+                required
+              >
+            </div>
+
+            <div class="leerling-form-group">
+              <label for="klas">Klas *</label>
+              <select id="klas" name="klas_id" required>
+                <option value="">Selecteer een klas</option>
+              </select>
+            </div>
+
+          </div>
+
+          <div class="leerling-form-actions">
+
+            <button
+              type="submit"
+              id="leerlingOpslaan"
+              class="leerling-btn-primary"
+            >
+              Leerling toevoegen
+            </button>
+
+            <button
+              type="button"
+              id="leerlingAnnuleren"
+              class="leerling-btn-secondary"
+              hidden
+            >
+              Annuleren
+            </button>
+
+          </div>
+        </form>
+      </section>
+
+
+      <!-- LEERLINGENOVERZICHT -->
+      <section class="panel leerlingen-overzicht-panel">
+
+        <div class="panel-heading leerling-overzicht-header">
+
+          <div>
+            <p class="eyebrow">OVERZICHT</p>
+            <h2>Alle leerlingen</h2>
+            <p id="leerlingenAantal" class="leerlingen-aantal">
+              0 leerlingen
+            </p>
+          </div>
+
+          <div class="leerlingen-filters">
+
+            <div class="leerling-form-group">
+              <label for="leerlingZoeken">Zoeken</label>
+              <input
+                type="search"
+                id="leerlingZoeken"
+                placeholder="Zoek op naam..."
+                aria-label="Zoek leerlingen"
+              >
+            </div>
+
+            <div class="leerling-form-group">
+              <label for="filterKlas">Klas</label>
+              <select id="filterKlas">
+                <option value="">Alle klassen</option>
+              </select>
+            </div>
+
+          </div>
+        </div>
+
+
+        <div class="leerlingen-tabel-scroll">
+          <table class="leerlingen-tabel">
+
+            <thead>
+              <tr>
+                <th>Naam</th>
+                <th>Klas</th>
+                <th>Acties</th>
+              </tr>
+            </thead>
+
+            <tbody id="leerlingenTbody">
+              <tr>
+                <td colspan="3">Leerlingen worden geladen...</td>
+              </tr>
+            </tbody>
+
+          </table>
+        </div>
+
+        <p id="leerlingenLeeg" class="leerlingen-leeg" hidden>
+          Er zijn geen leerlingen gevonden.
+        </p>
+
+      </section>
+
+
+      <!-- VAKKEN VAN GESELECTEERDE LEERLING -->
+      <section class="panel" id="leerlingVakkenPaneel" hidden>
+
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">VAKKENBEHEER</p>
+            <h2>Vakken van leerling</h2>
+
+            <p
+              id="geselecteerdeLeerlingTekst"
+              class="leerlingen-aantal"
+            >
+              Selecteer een leerling in het overzicht.
+            </p>
+          </div>
+        </div>
+
+        <div id="leerlingVakkenInhoud">
+
+          <form id="leerlingVakForm" class="leerling-vak-form">
+
+            <div class="leerling-form-group">
+              <label for="vakKiezen">Vak toevoegen</label>
+
+              <select id="vakKiezen" required>
+                <option value="">Selecteer een vak</option>
+              </select>
+            </div>
+
+            <button
+              type="submit"
+              id="vakKoppelen"
+              class="leerling-btn-primary"
+            >
+              Vak koppelen
+            </button>
+
+          </form>
+
+
+          <div class="leerling-vakken-sectie">
+            <h3>Gekoppelde vakken</h3>
+
+            <div id="leerlingVakkenLijst" class="leerling-vakken-lijst">
+              <p>Deze leerling heeft nog geen vakken.</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- FOOTER -->
+      <footer class="page-footer">
+        SchoolRooster · Ontwikkelversie
+      </footer>
+
+    </main>
+  </div>
+</body>
+</html>

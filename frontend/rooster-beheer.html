@@ -1,0 +1,259 @@
+
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Roosterbeheer van SchoolRooster">
+  <title>Roosterbeheer | SchoolRooster</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/app.js" defer></script>
+  <script src="/js/meldingen.js?v=4" defer></script>
+  <script src="/js/rooster-beheer.js?v=10" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <a class="brand" href="/">
+        <span class="brand-mark">SR</span>
+        <span>SchoolRooster</span>
+      </a>
+
+      <p class="nav-caption">WERKRUIMTE</p>
+
+      <nav class="navigation" aria-label="Hoofdnavigatie">
+  <a class="nav-link" href="/">
+    <span>▦</span> Dashboard
+  </a>
+
+  <a class="nav-link" href="/classes.html">
+    <span>▤</span> Klassen
+  </a>
+
+  <a class="nav-link" href="/students.html">
+    <span>♙</span> Leerlingen
+  </a>
+
+  <a class="nav-link" href="/teachers.html">
+    <span>♧</span> Docenten
+  </a>
+
+  <a class="nav-link active" href="/beheer.html">
+    <span>⚙</span> Beheer
+  </a>
+</nav>
+
+      <div class="sidebar-footer">
+        Schoolomgeving<br>
+        <strong>Ontwikkelomgeving</strong>
+      </div>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">CENTRAAL BEHEER</p>
+          <h1>Roosterbeheer</h1>
+        </div>
+
+        <button id="themeToggle" class="theme-toggle" type="button">
+          ◐ Thema
+        </button>
+      </header>
+
+      <p class="rooster-back">
+        <a href="/beheer.html">← Terug naar centraal beheer</a>
+      </p>
+
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">ROOSTERPLANNING</p>
+          <h2>Een nieuwe les inplannen</h2>
+          <p>
+            Selecteer een klas, vak, docent, dag en lesuur.
+            SchoolRooster controleert automatisch op dubbele boekingen.
+          </p>
+        </div>
+
+        <span class="welcome-icon">▦</span>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">NIEUWE LES</p>
+            <h2 id="lesFormTitel">Lesgegevens</h2>
+          </div>
+        </div>
+
+        <form id="lesForm" class="rooster-form">
+
+          
+        <div class="rooster-form-grid">
+
+          <div class="rooster-form-group">
+            <label for="klas">Klas *</label>
+            <select id="klas" name="klas_id" required>
+              <option value="">Klassen laden...</option>
+            </select>
+          </div>
+
+          <div class="rooster-form-group">
+            <label for="dag">Dag *</label>
+            <select id="dag" name="dag_id" required>
+              <option value="">Dagen laden...</option>
+            </select>
+          </div>
+
+          <div class="rooster-form-group">
+            <label for="lesuur">Lesuur *</label>
+            <select id="lesuur" name="lesuur_id" required>
+              <option value="">Lesuren laden...</option>
+            </select>
+          </div>
+
+          <div class="rooster-form-group">
+            <label for="vak">Vak *</label>
+            <select id="vak" name="vak_id" required disabled>
+              <option value="">Kies eerst klas, dag en lesuur</option>
+            </select>
+            <small>Alleen vakken met een beschikbare docent worden getoond.</small>
+          </div>
+
+          <div class="rooster-form-group">
+            <label for="docent">Docent *</label>
+            <select id="docent" name="docent_id" required disabled>
+              <option value="">Selecteer eerst een vak</option>
+            </select>
+            <small id="docentHint">
+              Kies eerst een klas, dag en lesuur.
+            </small>
+          </div>
+
+          <div class="rooster-form-group">
+            <label for="lokaal">Lokaal</label>
+            <select id="lokaal" name="lokaal_id" disabled>
+              <option value="">Geen lokaal geselecteerd</option>
+            </select>
+            <small>Alleen beschikbare lokalen worden getoond.</small>
+          </div>
+
+        </div>
+
+
+          <div class="rooster-info">
+            <strong>Automatische controle</strong>
+            <p>
+              We controleren of de klas, docent en het gekozen lokaal
+              op het geselecteerde moment beschikbaar zijn.
+            </p>
+          </div>
+
+          <div
+            id="roosterMelding"
+            class="rooster-message"
+            role="status"
+            aria-live="polite"
+          ></div>
+
+          <div class="rooster-form-actions">
+            <button type="reset" class="rooster-reset">
+              Wissen
+            </button>
+
+            <button
+              type="button"
+              id="annuleerWijziging"
+              class="rooster-reset"
+              hidden
+            >
+              Annuleren
+            </button>
+
+            <button type="submit" id="lesOpslaan" class="rooster-submit">
+              Les toevoegen
+            </button>
+          </div>
+        </form>
+      </section>
+
+
+<section class="panel lessen-beheer-panel">
+
+  <div class="panel-heading">
+    <div>
+      <p class="eyebrow">BESTAANDE PLANNING</p>
+      <h2>Lessen beheren</h2>
+      <p class="lessen-aantal" id="lessenAantal">
+        Lessen worden geladen...
+      </p>
+    </div>
+  </div>
+
+  <div class="lessen-filters">
+
+    <div class="rooster-form-group">
+      <label for="filterKlas">Klas</label>
+      <select id="filterKlas">
+        <option value="">Alle klassen</option>
+      </select>
+    </div>
+
+    <div class="rooster-form-group">
+      <label for="filterDag">Dag</label>
+      <select id="filterDag">
+        <option value="">Alle dagen</option>
+      </select>
+    </div>
+
+    <div class="rooster-form-group">
+      <label for="lesZoeken">Zoeken</label>
+      <input
+        type="search"
+        id="lesZoeken"
+        placeholder="Zoek vak, docent of lokaal..."
+      >
+    </div>
+
+  </div>
+
+  <div class="lessen-tabel-scroll">
+    <table class="lessen-beheer-tabel">
+      <thead>
+        <tr>
+          <th>Dag</th>
+          <th>Lesuur</th>
+          <th>Klas</th>
+          <th>Vak</th>
+          <th>Docent</th>
+          <th>Lokaal</th>
+          <th>Acties</th>
+        </tr>
+      </thead>
+
+      <tbody id="lessenTbody">
+        <tr>
+          <td colspan="7">Lessen worden geladen...</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p id="lessenLeeg" class="lessen-leeg" hidden>
+    Er zijn geen lessen gevonden.
+  </p>
+
+</section>
+
+
+      <footer class="page-footer">
+        SchoolRooster · Ontwikkelversie
+      </footer>
+
+    </main>
+  </div>
+</body>
+</html>

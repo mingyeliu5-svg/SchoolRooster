@@ -1,0 +1,264 @@
+
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Docentenbeheer van SchoolRooster">
+  <title>Docentenbeheer | SchoolRooster</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+
+  <script src="/js/app.js" defer></script>
+  <script src="/js/meldingen.js?v=5" defer></script>
+  <script src="/js/teachers.js?v=1" defer></script>
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <!-- ZIJBALK -->
+    <aside class="sidebar">
+      <a class="brand" href="/">
+        <span class="brand-mark">SR</span>
+        <span>SchoolRooster</span>
+      </a>
+
+      <p class="nav-caption">WERKRUIMTE</p>
+
+      <nav class="navigation" aria-label="Hoofdnavigatie">
+        <a class="nav-link" href="/">
+          <span>▦</span> Dashboard
+        </a>
+
+        <a class="nav-link" href="/classes.html">
+          <span>▤</span> Klassen
+        </a>
+
+        <a class="nav-link" href="/students.html">
+          <span>♙</span> Leerlingen
+        </a>
+
+        <a class="nav-link active" href="/teachers.html">
+          <span>♧</span> Docenten
+        </a>
+
+        <a class="nav-link" href="/beheer.html">
+          <span>⚙</span> Beheer
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        Schoolomgeving<br>
+        <strong>Ontwikkelomgeving</strong>
+      </div>
+    </aside>
+
+    <!-- HOOFDINHOUD -->
+    <main class="main-content docenten-pagina">
+
+      <!-- BOVENBALK -->
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">CENTRAAL BEHEER</p>
+          <h1>Docentenbeheer</h1>
+        </div>
+
+        <button id="themeToggle" class="theme-toggle" type="button">
+          ◐ Thema
+        </button>
+      </header>
+
+      <!-- TERUGLINK -->
+      <p class="rooster-back">
+        <a href="/beheer.html">← Terug naar centraal beheer</a>
+      </p>
+
+      <!-- WELKOMSTSECTIE -->
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">DOCENTENADMINISTRATIE</p>
+          <h2>Beheer je docententeam</h2>
+          <p>
+            Voeg docenten toe, wijzig contactgegevens en beheer
+            welke vakken iedere docent geeft.
+          </p>
+        </div>
+
+        <span class="welcome-icon">♧</span>
+      </section>
+
+      <!-- DOCENT TOEVOEGEN / WIJZIGEN -->
+      <section class="panel">
+
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">DOCENTENADMINISTRATIE</p>
+            <h2 id="docentFormTitel">Nieuwe docent toevoegen</h2>
+          </div>
+        </div>
+
+        <form id="docentForm" class="docent-form">
+
+          <div class="docent-form-grid">
+
+            <div class="docent-form-group">
+              <label for="voornaam">Voornaam *</label>
+              <input
+                type="text"
+                id="voornaam"
+                name="voornaam"
+                maxlength="100"
+                placeholder="Bijvoorbeeld Eva"
+                required
+              >
+            </div>
+
+            <div class="docent-form-group">
+              <label for="achternaam">Achternaam *</label>
+              <input
+                type="text"
+                id="achternaam"
+                name="achternaam"
+                maxlength="100"
+                placeholder="Bijvoorbeeld de Vries"
+                required
+              >
+            </div>
+
+            <div class="docent-form-group">
+              <label for="email">E-mailadres *</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                maxlength="254"
+                placeholder="docent@school.nl"
+                required
+              >
+            </div>
+
+          </div>
+
+          <div class="docent-form-acties">
+            <button
+              type="submit"
+              id="docentOpslaan"
+              class="btn-primary"
+            >
+              Docent toevoegen
+            </button>
+
+            <button
+              type="button"
+              id="docentAnnuleren"
+              class="btn-secondary"
+              hidden
+            >
+              Annuleren
+            </button>
+          </div>
+
+        </form>
+      </section>
+
+      <!-- DOCENTENOVERZICHT -->
+      <section class="panel docenten-overzicht-panel">
+
+        <div class="panel-heading docent-overzicht-header">
+          <div>
+            <p class="eyebrow">OVERZICHT</p>
+            <h2>Alle docenten</h2>
+            <p class="lessen-aantal">
+              <span id="docentenAantal">0</span> docenten
+            </p>
+          </div>
+
+          <div class="docent-zoekveld">
+            <label for="docentZoeken">Zoeken</label>
+            <input
+              type="search"
+              id="docentZoeken"
+              placeholder="Zoek op naam of e-mail..."
+            >
+          </div>
+        </div>
+
+        <div class="docenten-tabel-scroll">
+          <table class="docenten-tabel">
+            <thead>
+              <tr>
+                <th>Naam</th>
+                <th>E-mailadres</th>
+                <th>Vakken</th>
+                <th>Acties</th>
+              </tr>
+            </thead>
+
+            <tbody id="docentenTbody">
+              <tr>
+                <td colspan="4">Docenten worden geladen...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p id="docentenLeeg" class="lessen-leeg" hidden>
+          Er zijn geen docenten gevonden.
+        </p>
+
+      </section>
+
+      <!-- VAKKEN VAN GESELECTEERDE DOCENT -->
+      <section class="panel" id="docentVakkenPaneel">
+
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">VAKKENBEHEER</p>
+            <h2>Vakken van docent</h2>
+            <p id="geselecteerdeDocentTekst" class="lessen-aantal">
+              Selecteer een docent in het overzicht om de vakken te beheren.
+            </p>
+          </div>
+        </div>
+
+        <div id="docentVakkenInhoud" hidden>
+
+          <form id="docentVakForm" class="docent-vak-form">
+
+            <div class="docent-form-group">
+              <label for="vakKiezen">Vak toevoegen</label>
+              <select id="vakKiezen" required>
+                <option value="">Kies een vak...</option>
+              </select>
+            </div>
+
+            <button
+              type="submit"
+              id="vakKoppelen"
+              class="btn-primary"
+            >
+              Vak koppelen
+            </button>
+
+          </form>
+
+          <div class="docent-vakken-lijst">
+            <h3>Gekoppelde vakken</h3>
+
+            <div id="docentVakkenLijst">
+              <p>Er zijn nog geen vakken gekoppeld.</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="page-footer">
+        SchoolRooster · Ontwikkelversie
+      </footer>
+
+    </main>
+  </div>
+</body>
+</html>

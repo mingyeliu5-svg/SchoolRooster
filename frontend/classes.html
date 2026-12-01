@@ -1,0 +1,186 @@
+
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Klassenbeheer van SchoolRooster">
+  <title>Klassenbeheer | SchoolRooster</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+
+  <script src="/js/app.js" defer></script>
+  <script src="/js/meldingen.js?v=5" defer></script>
+  <script src="/js/classes.js?v=1" defer></script>
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <a class="brand" href="/">
+        <span class="brand-mark">SR</span>
+        <span>SchoolRooster</span>
+      </a>
+
+      <p class="nav-caption">WERKRUIMTE</p>
+
+      <nav class="navigation" aria-label="Hoofdnavigatie">
+        <a class="nav-link" href="/"><span>▦</span> Dashboard</a>
+        <a class="nav-link active" href="/classes.html"><span>▤</span> Klassen</a>
+        <a class="nav-link" href="/students.html"><span>♙</span> Leerlingen</a>
+        <a class="nav-link" href="/teachers.html"><span>♧</span> Docenten</a>
+        <a class="nav-link" href="/beheer.html"><span>⚙</span> Beheer</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        Schoolomgeving<br>
+        <strong>Ontwikkelomgeving</strong>
+      </div>
+    </aside>
+
+    <main class="main-content klassen-pagina">
+
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">CENTRAAL BEHEER</p>
+          <h1>Klassenbeheer</h1>
+        </div>
+
+        <button id="themeToggle" class="theme-toggle" type="button">
+          ◐ Thema
+        </button>
+      </header>
+
+      <p class="rooster-back">
+        <a href="/beheer.html">← Terug naar centraal beheer</a>
+      </p>
+
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">KLASSENADMINISTRATIE</p>
+          <h2>Beheer je klassen</h2>
+          <p>
+            Voeg klassen toe, wijzig klasnamen en bekijk welke leerlingen
+            bij iedere klas horen.
+          </p>
+        </div>
+
+        <span class="welcome-icon">▤</span>
+      </section>
+
+      <!-- KLAS TOEVOEGEN / WIJZIGEN -->
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">KLASGEGEVENS</p>
+            <h2 id="klasFormTitel">Nieuwe klas toevoegen</h2>
+          </div>
+        </div>
+
+        <form id="klasForm" class="klas-form">
+          <div class="klas-form-group">
+            <label for="klasnaam">Klasnaam *</label>
+            <input
+              type="text"
+              id="klasnaam"
+              maxlength="100"
+              placeholder="Bijvoorbeeld 4VWO-A"
+              required
+            >
+          </div>
+
+          <div class="klas-form-acties">
+            <button type="submit" id="klasOpslaan" class="btn-primary">
+              Klas toevoegen
+            </button>
+
+            <button type="button" id="klasAnnuleren" class="btn-secondary" hidden>
+              Annuleren
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- KLASSENOVERZICHT -->
+      <section class="panel klassen-overzicht-panel">
+        <div class="panel-heading klas-overzicht-header">
+          <div>
+            <p class="eyebrow">OVERZICHT</p>
+            <h2>Alle klassen</h2>
+            <p class="lessen-aantal">
+              <span id="klassenAantal">0</span> klassen
+            </p>
+          </div>
+
+          <div class="klas-zoekveld">
+            <label for="klasZoeken">Zoeken</label>
+            <input
+              type="search"
+              id="klasZoeken"
+              placeholder="Zoek een klas..."
+            >
+          </div>
+        </div>
+
+        <div class="klassen-tabel-scroll">
+          <table class="klassen-tabel">
+            <thead>
+              <tr>
+                <th>Klas</th>
+                <th>Leerlingen</th>
+                <th>Lessen</th>
+                <th>Toetsen</th>
+                <th>Acties</th>
+              </tr>
+            </thead>
+
+            <tbody id="klassenTbody">
+              <tr>
+                <td colspan="5">Klassen worden geladen...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p id="klassenLeeg" class="lessen-leeg" hidden>
+          Er zijn geen klassen gevonden.
+        </p>
+      </section>
+
+      <!-- LEERLINGEN PER KLAS -->
+      <section class="panel" id="klasLeerlingenPaneel" hidden>
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">KLASOVERZICHT</p>
+            <h2>Leerlingen van deze klas</h2>
+            <p id="geselecteerdeKlasTekst" class="lessen-aantal"></p>
+          </div>
+        </div>
+
+        <div class="klas-leerlingen-scroll">
+          <table class="klas-leerlingen-tabel">
+            <thead>
+              <tr>
+                <th>Voornaam</th>
+                <th>Achternaam</th>
+              </tr>
+            </thead>
+
+            <tbody id="klasLeerlingenTbody"></tbody>
+          </table>
+        </div>
+
+        <p id="klasLeerlingenLeeg" class="lessen-leeg" hidden>
+          Er zijn nog geen leerlingen aan deze klas gekoppeld.
+        </p>
+      </section>
+
+      <footer class="page-footer">
+        SchoolRooster · Ontwikkelversie
+      </footer>
+
+    </main>
+  </div>
+</body>
+</html>

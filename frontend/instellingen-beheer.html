@@ -1,0 +1,295 @@
+
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Instellingenbeheer van SchoolRooster">
+  <title>Instellingenbeheer | SchoolRooster</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+
+  <script src="/js/app.js" defer></script>
+  <script src="/js/meldingen.js?v=4" defer></script>
+  <script src="/js/instellingen-beheer.js?v=1" defer></script>
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <aside class="sidebar">
+      <a class="brand" href="/">
+        <span class="brand-mark">SR</span>
+        <span>SchoolRooster</span>
+      </a>
+
+      <p class="nav-caption">WERKRUIMTE</p>
+
+      <nav class="navigation" aria-label="Hoofdnavigatie">
+        <a class="nav-link" href="/">
+          <span>▦</span>
+          Dashboard
+        </a>
+
+        <a class="nav-link" href="/classes.html">
+          <span>▤</span>
+          Klassen
+        </a>
+
+        <a class="nav-link" href="/students.html">
+          <span>♙</span>
+          Leerlingen
+        </a>
+
+        <a class="nav-link" href="/teachers.html">
+          <span>♧</span>
+          Docenten
+        </a>
+
+        <a class="nav-link active" href="/beheer.html">
+          <span>⚙</span>
+          Beheer
+        </a>
+      </nav>
+
+
+      <div class="sidebar-footer">
+        Schoolomgeving<br>
+        <strong>Ontwikkelomgeving</strong>
+      </div>
+    </aside>
+
+
+    <main class="main-content instellingen-pagina">
+
+      <!-- BOVENBALK -->
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">CENTRAAL BEHEER</p>
+          <h1>Instellingenbeheer</h1>
+        </div>
+
+        <button id="themeToggle" class="theme-toggle" type="button">
+          ◐ Thema
+        </button>
+      </header>
+
+
+      <!-- TERUGLINK -->
+      <p class="rooster-back">
+        <a href="/beheer.html">← Terug naar centraal beheer</a>
+      </p>
+
+
+      <!-- WELKOMSTSECTIE -->
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">ALGEMENE INSTELLINGEN</p>
+          <h2>De schoolinrichting beheren</h2>
+
+          <p>
+            Beheer de schooldagen, lesuren en lokalen die binnen
+            SchoolRooster worden gebruikt.
+          </p>
+        </div>
+
+        <span class="welcome-icon">⚙</span>
+      </section>
+
+
+      <!-- SCHOOLDAGEN -->
+      <section class="panel instellingen-paneel">
+
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">KALENDER</p>
+            <h2>Schooldagen</h2>
+            <p class="instellingen-omschrijving">
+              Beheer de dagen waarop de school lessen geeft.
+            </p>
+          </div>
+        </div>
+
+        <form id="dagForm" class="rooster-form">
+
+          <h3 id="dagFormTitel">Schooldag toevoegen</h3>
+
+          <div class="instellingen-form-grid">
+            <div class="rooster-form-group">
+              <label for="dagNaam">Naam van de schooldag *</label>
+
+              <input
+                type="text"
+                id="dagNaam"
+                placeholder="Bijvoorbeeld: Maandag"
+                maxlength="50"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="rooster-form-actions">
+            <button type="submit" id="dagOpslaan" class="rooster-submit">
+              Schooldag toevoegen
+            </button>
+
+            <button
+              type="button"
+              id="dagAnnuleren"
+              class="rooster-reset"
+              hidden
+            >
+              Annuleren
+            </button>
+          </div>
+
+        </form>
+
+        <div class="instellingen-lijst-kop">
+          <h3>Ingestelde schooldagen</h3>
+          <span id="dagenAantal">0 dagen</span>
+        </div>
+
+        <div id="dagenLijst" class="instellingen-items"></div>
+
+        <p id="dagenLeeg" class="instellingen-leeg" hidden>
+          Er zijn nog geen schooldagen ingesteld.
+        </p>
+
+      </section>
+
+
+      <!-- LESUREN -->
+      <section class="panel instellingen-paneel">
+
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">TIJDINDELING</p>
+            <h2>Lesuren</h2>
+            <p class="instellingen-omschrijving">
+              Beheer de begin- en eindtijden van de lesuren.
+            </p>
+          </div>
+        </div>
+
+        <form id="lesuurForm" class="rooster-form">
+
+          <h3 id="lesuurFormTitel">Lesuur toevoegen</h3>
+
+          <div class="instellingen-form-grid">
+            <div class="rooster-form-group">
+              <label for="lesuurTijd">Tijdstip *</label>
+
+              <input
+                type="text"
+                id="lesuurTijd"
+                placeholder="08:30-09:20"
+                maxlength="11"
+                required
+              >
+
+              <small>Gebruik het formaat 08:30-09:20.</small>
+            </div>
+          </div>
+
+          <div class="rooster-form-actions">
+            <button type="submit" id="lesuurOpslaan" class="rooster-submit">
+              Lesuur toevoegen
+            </button>
+
+            <button
+              type="button"
+              id="lesuurAnnuleren"
+              class="rooster-reset"
+              hidden
+            >
+              Annuleren
+            </button>
+          </div>
+
+        </form>
+
+        <div class="instellingen-lijst-kop">
+          <h3>Ingestelde lesuren</h3>
+          <span id="lesurenAantal">0 lesuren</span>
+        </div>
+
+        <div id="lesurenLijst" class="instellingen-items"></div>
+
+        <p id="lesurenLeeg" class="instellingen-leeg" hidden>
+          Er zijn nog geen lesuren ingesteld.
+        </p>
+
+      </section>
+
+
+      <!-- LOKALEN -->
+      <section class="panel instellingen-paneel">
+
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">SCHOOLGEBOUW</p>
+            <h2>Lokalen</h2>
+            <p class="instellingen-omschrijving">
+              Beheer de lokalen die gebruikt kunnen worden voor lessen.
+            </p>
+          </div>
+        </div>
+
+        <form id="lokaalForm" class="rooster-form">
+
+          <h3 id="lokaalFormTitel">Lokaal toevoegen</h3>
+
+          <div class="instellingen-form-grid">
+            <div class="rooster-form-group">
+              <label for="lokaalNaam">Naam van het lokaal *</label>
+
+              <input
+                type="text"
+                id="lokaalNaam"
+                placeholder="Bijvoorbeeld: A101"
+                maxlength="50"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="rooster-form-actions">
+            <button type="submit" id="lokaalOpslaan" class="rooster-submit">
+              Lokaal toevoegen
+            </button>
+
+            <button
+              type="button"
+              id="lokaalAnnuleren"
+              class="rooster-reset"
+              hidden
+            >
+              Annuleren
+            </button>
+          </div>
+
+        </form>
+
+        <div class="instellingen-lijst-kop">
+          <h3>Ingestelde lokalen</h3>
+          <span id="lokalenAantal">0 lokalen</span>
+        </div>
+
+        <div id="lokalenLijst" class="instellingen-items"></div>
+
+        <p id="lokalenLeeg" class="instellingen-leeg" hidden>
+          Er zijn nog geen lokalen ingesteld.
+        </p>
+
+      </section>
+
+
+      <footer class="page-footer">
+        SchoolRooster · Ontwikkelversie
+      </footer>
+
+    </main>
+  </div>
+</body>
+</html>

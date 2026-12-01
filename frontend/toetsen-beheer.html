@@ -1,0 +1,263 @@
+
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Toetsenbeheer | SchoolRooster</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+
+  <script src="/js/app.js" defer></script>
+  <script src="/js/meldingen.js?v=5" defer></script>
+  <script src="/js/toetsen-beheer.js?v=1" defer></script>
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <!-- ZIJBALK -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SR</div>
+        <div>
+          <strong>SchoolRooster</strong>
+        </div>
+      </div>
+
+      <p class="nav-caption">HOOFDMENU</p>
+
+      <nav class="navigation">
+        <a class="nav-link" href="/">
+          <span>▦</span> Dashboard
+        </a>
+
+        <a class="nav-link" href="/classes.html">
+          <span>▤</span> Klassen
+        </a>
+
+        <a class="nav-link" href="/students.html">
+          <span>♙</span> Leerlingen
+        </a>
+
+        <a class="nav-link" href="/teachers.html">
+          <span>♧</span> Docenten
+        </a>
+
+        <a class="nav-link active" href="/beheer.html">
+          <span>⚙</span> Beheer
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>Ontwikkelomgeving</span>
+        <small>SchoolRooster · Ontwikkelversie</small>
+      </div>
+    </aside>
+
+
+    <!-- HOOFDINHOUD -->
+    <main class="main-content toetsen-pagina">
+
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">CENTRAAL BEHEER</p>
+          <h1>Toetsenbeheer</h1>
+        </div>
+
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          type="button"
+          aria-label="Thema wijzigen"
+        >
+          ◐
+        </button>
+      </header>
+
+
+      <a href="/beheer.html" class="rooster-back">
+        ← Terug naar beheer
+      </a>
+
+
+      <!-- WELKOMSTSECTIE -->
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">TOETSEN EN PLANNING</p>
+          <h2>Beheer de toetsen</h2>
+          <p>
+            Voeg toetsen toe, pas bestaande toetsen aan en houd
+            het toetsrooster van alle klassen overzichtelijk bij.
+          </p>
+        </div>
+
+        <div class="welcome-icon">▤</div>
+      </section>
+
+
+      <!-- TOETS TOEVOEGEN / WIJZIGEN -->
+      <section class="panel toetsen-form-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">TOETSPLANNING</p>
+            <h2 id="toetsFormTitel">Nieuwe toets toevoegen</h2>
+          </div>
+        </div>
+
+        <form id="toetsForm">
+          <div class="toets-form-grid">
+
+            <div class="toets-form-group">
+              <label for="toetsnaam">Naam van de toets</label>
+              <input
+                type="text"
+                id="toetsnaam"
+                name="toetsnaam"
+                placeholder="Bijvoorbeeld: Hoofdstuk 4"
+                maxlength="100"
+                required
+              >
+            </div>
+
+            <div class="toets-form-group">
+              <label for="toetsKlas">Klas</label>
+              <select id="toetsKlas" name="klas_id" required>
+                <option value="">Klas selecteren...</option>
+              </select>
+            </div>
+
+            <div class="toets-form-group">
+              <label for="toetsVak">Vak</label>
+              <select id="toetsVak" name="vak_id" required>
+                <option value="">Vak selecteren...</option>
+              </select>
+            </div>
+
+            <div class="toets-form-group">
+              <label for="toetsDatum">Datum</label>
+              <input
+                type="date"
+                id="toetsDatum"
+                name="toetsdatum"
+                required
+              >
+            </div>
+
+            <div class="toets-form-group">
+              <label for="toetsTijd">Tijdstip (optioneel)</label>
+              <input
+                type="time"
+                id="toetsTijd"
+                name="toetstijd"
+              >
+            </div>
+
+            <div class="toets-form-group toets-omschrijving">
+              <label for="toetsOmschrijving">Omschrijving (optioneel)</label>
+              <textarea
+                id="toetsOmschrijving"
+                name="omschrijving"
+                rows="3"
+                maxlength="2000"
+                placeholder="Extra informatie over de toets..."
+              ></textarea>
+            </div>
+
+          </div>
+
+          <div class="toets-form-actions">
+            <button type="submit" class="toets-button-primary" id="toetsOpslaan">
+              Toets toevoegen
+            </button>
+
+            <button
+              type="button"
+              class="toets-button-secondary"
+              id="toetsAnnuleren"
+              hidden
+            >
+              Annuleren
+            </button>
+          </div>
+        </form>
+      </section>
+
+
+      <!-- TOETSENOVERZICHT -->
+      <section class="panel toetsen-overzicht-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">OVERZICHT</p>
+            <h2>Geplande toetsen</h2>
+          </div>
+
+          <span class="toetsen-aantal" id="toetsenAantal">0 toetsen</span>
+        </div>
+
+
+        <!-- FILTERS -->
+        <div class="toetsen-filters">
+
+          <div class="toets-filter-veld">
+            <label for="filterToetsKlas">Klas</label>
+            <select id="filterToetsKlas">
+              <option value="">Alle klassen</option>
+            </select>
+          </div>
+
+          <div class="toets-filter-veld">
+            <label for="filterToetsDatum">Datum</label>
+            <input type="date" id="filterToetsDatum">
+          </div>
+
+          <div class="toets-filter-veld toets-zoekveld">
+            <label for="toetsZoeken">Zoeken</label>
+            <input
+              type="search"
+              id="toetsZoeken"
+              placeholder="Zoek op toets of vak..."
+            >
+          </div>
+
+        </div>
+
+
+        <!-- TABEL -->
+        <div class="toetsen-tabel-scroll">
+          <table class="toetsen-tabel">
+            <thead>
+              <tr>
+                <th>Datum</th>
+                <th>Tijd</th>
+                <th>Klas</th>
+                <th>Vak</th>
+                <th>Toets</th>
+                <th>Acties</th>
+              </tr>
+            </thead>
+
+            <tbody id="toetsenTbody">
+              <tr>
+                <td colspan="6">Toetsen worden geladen...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="toetsen-leeg" id="toetsenLeeg" hidden>
+          Er zijn geen toetsen gevonden.
+        </p>
+
+      </section>
+
+
+      <footer class="page-footer">
+        SchoolRooster · Ontwikkelversie
+      </footer>
+
+    </main>
+  </div>
+</body>
+</html>
