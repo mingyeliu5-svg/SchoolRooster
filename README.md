@@ -27,3 +27,8 @@ Open `http://localhost:3000/api/health` om de server en databaseverbinding te te
 
 ## Database
 De applicatie is afgestemd op de aangeleverde tabel- en kolomnamen. CRUD-routes en roosterlogica worden in de volgende bouwfases toegevoegd nadat de constraint- en RLS-controles zijn afgerond.
+<<<<<<< HEAD
+=======
+# SchoolRooster
+# Informatica-SchoolRooster
+>>>>>>> 658b947 (first commit)
