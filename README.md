@@ -26,4 +26,4 @@ SchoolRooster is een schooladministratie- en roosterapplicatie met HTML, CSS, Ja
 Open `http://localhost:3000/api/health` om de server en databaseverbinding te testen.
 
 ## Database
-De applicatie gebruikt een Supabase-database met de benodigde tabellen, relaties en databasefuncties. Zorg ervoor dat je Supabase-project correct is ingericht voordat je de applicatie start.
+De applicatie is afgestemd op de aangeleverde tabel- en kolomnamen. CRUD-routes en roosterlogica worden in de volgende bouwfases toegevoegd nadat de constraint- en RLS-controles zijn afgerond.
