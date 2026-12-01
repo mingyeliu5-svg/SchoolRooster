@@ -1,34 +1,48 @@
 
 # SchoolRooster
 
-SchoolRooster is een schooladministratie- en roosterapplicatie met HTML, CSS, JavaScript, Node.js, Express en Supabase.
+SchoolRooster is een schooladministratie- en roosterapplicatie gebouwd met HTML, CSS, JavaScript, Node.js, Express en Supabase.
 
 ## Vereisten
+
 - Node.js 20 of hoger
 - Een bestaand Supabase-project
+- npm
 
-## Installatie
-1. Pak het project uit.
+## Lokaal installeren
+
+1. Clone de repository.
 2. Open een terminal in de projectmap.
 3. Voer `npm install` uit.
-4. Kopieer `.env.example` naar `.env`.
-5. Vul `SUPABASE_URL` en `SUPABASE_SERVICE_ROLE_KEY` in.
+4. Maak een `.env`-bestand aan op basis van `.env.example`.
+5. Vul de Supabase-gegevens in.
 6. Voer `npm run dev` uit.
 7. Open http://localhost:3000.
 
 ## Beveiliging
-- Deel `.env` nooit en commit dit bestand niet.
-- De service-role key mag uitsluitend op de backend worden gebruikt.
-- Deze ontwikkelversie heeft nog geen gebruikersauthenticatie en is niet bedoeld voor publieke hosting.
-- Beperk toegang tot de lokale ontwikkelomgeving. Voeg authenticatie en passende databasebeveiliging toe voordat je de applicatie publiceert.
+
+- Commit of deel nooit je `.env`-bestand.
+- De Supabase service-role key mag uitsluitend op de backend worden gebruikt.
+- De productieversie gebruikt tijdelijk HTTP Basic Authentication.
+- Deze gedeelde wachtwoordbeveiliging is geen vervanging voor een volwaardig gebruikers- en autorisatiesysteem.
+- Gebruik geen echte persoonsgegevens voordat passende gebruikersauthenticatie en toegangsbeveiliging zijn ingericht.
 
 ## API-controle
-Open `http://localhost:3000/api/health` om de server en databaseverbinding te testen.
 
-## Database
-De applicatie is afgestemd op de aangeleverde tabel- en kolomnamen. CRUD-routes en roosterlogica worden in de volgende bouwfases toegevoegd nadat de constraint- en RLS-controles zijn afgerond.
-<<<<<<< HEAD
-=======
-# SchoolRooster
-# Informatica-SchoolRooster
->>>>>>> 658b947 (first commit)
+De API-controle is beschikbaar via:
+
+`/api/health`
+
+## Hosting
+
+De applicatie kan als Node.js Web Service op Render worden gehost.
+
+Build command:
+
+`npm install`
+
+Start command:
+
+`npm start`
+
+De Supabase-gegevens en de toegangsgegevens moeten als environment variables in Render worden ingesteld.
